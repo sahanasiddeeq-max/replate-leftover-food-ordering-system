@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>REPLATE</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Lato:wght@300;400;700&display=swap"
+    rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Lato:wght@300;400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="replate1.css">
+  <link rel="icon" href="favicon.jpeg" type="image/jpeg">
+
+</head>
+
+<body>
+  <div id="loader">
+    <img src="logo-splash.png" alt="Loading...">
+  </div>
+
+  <nav>
+
+    <div class="logo-container">
+      <img src="logo.png" alt="Replate Logo" class="nav-logo">
+    </div>
+
+    <div>
+      <button id="loginBtn" onclick="showLoginOptions()">Login</button>
+      <button id="logoutBtn" onclick="logout()" style="display:none;">Logout</button>
+    </div>
+
+  </nav>
+
+
+  <!-- LANDING -->
+
+  <div id="landingScreen">
+
+    <h1>Don't Waste It. Replate It.</h1>
+
+    <button onclick="showLoginOptions()">Get Started</button>
+
+  </div>
+
+  <!-- LOGIN OPTIONS -->
+
+  <div id="loginOptionsScreen" style="display:none">
+
+    <h2>Choose Your Role</h2>
+
+    <div class="login-options">
+      <button onclick="showUserAuth()" class="option-btn user-btn">
+        <h3>🍽️ Customer</h3>
+        <p>Find and order food from hotels</p>
+      </button>
+
+      <button onclick="showHotelAuth()" class="option-btn hotel-btn">
+        <h3>🏨 Hotel Admin</h3>
+        <p>Manage your hotel's food menu</p>
+      </button>
+
+      <button onclick="showAdminAuth()" class="option-btn admin-btn">
+        <h3>⚙️ System Admin</h3>
+        <p>Full system administration</p>
+      </button>
+    </div>
+
+    <button onclick="showLanding()" class="back-btn">← Back</button>
+
+  </div>
+
+  <div id="adminAuthScreen" style="display:none">
+    <!--admin auth-->
+    <h2>Admin Login</h2>
+
+    <input id="adminEmail" placeholder="Email">
+
+    <input id="adminPassword" type="password" placeholder="Password">
+
+    <button onclick="adminLogin()">Login</button>
+
+  </div>
+  <!-- USER AUTH -->
+
+  <div id="userAuthScreen" style="display:none">
+
+    <div id="userLoginSection">
+      <h2>User Login</h2>
+
+      <input id="uEmail" placeholder="Email">
+      <input id="uPassword" placeholder="Password" type="password">
+
+      <button onclick="userLogin()">Login</button>
+
+      <p class="auth-toggle-text">Don't have an account? <span onclick="toggleUserAuthMode('register')">Sign up</span>
+      </p>
+    </div>
+
+    <div id="userRegisterSection" style="display:none">
+      <h2>Register</h2>
+
+      <input id="uRegName" placeholder="Name">
+      <input id="uRegEmail" placeholder="Email">
+      <input id="uRegPassword" placeholder="Password" type="password">
+
+      <button onclick="userRegister()">Register</button>
+
+      <p class="auth-toggle-text">Already have an account? <span onclick="toggleUserAuthMode('login')">Login</span></p>
+    </div>
+
+  </div>
+
+
+  <!-- HOTEL AUTH -->
+
+  <div id="hotelAuthScreen" style="display:none">
+
+    <div id="hotelLoginSection">
+      <h2>Hotel Login</h2>
+
+      <input id="hEmail" placeholder="Email">
+      <input id="hPassword" type="password" placeholder="Password">
+
+      <button onclick="hotelLogin()">Login</button>
+
+      <p class="auth-toggle-text">Don't have an account? <span onclick="toggleHotelAuthMode('register')">Sign up</span>
+      </p>
+    </div>
+
+    <div id="hotelRegisterSection" style="display:none">
+      <h2>Register Hotel</h2>
+
+      <input id="hRegHotelName" placeholder="Hotel Name">
+      <input id="hRegOwner" placeholder="Owner Name">
+      <input id="hRegLocation" placeholder="Location">
+      <input id="hRegEmail" placeholder="Email">
+      <input id="hRegPassword" placeholder="Password" type="password">
+
+      <button onclick="hotelRegister()">Register</button>
+
+      <p class="auth-toggle-text">Already have an account? <span onclick="toggleHotelAuthMode('login')">Login</span></p>
+    </div>
+
+  </div>
+
+
+  <!-- ADMIN DASHBOARD -->
+
+  <div id="adminDashScreen" style="display:none">
+
+    <div class="admin-header">
+      <h2>Admin Dashboard</h2>
+      <div id="adminWelcome" class="admin-welcome">Welcome, Admin</div>
+    </div>
+
+    <div class="admin-stats">
+      <div class="stat-card">
+        <h3>Total Orders</h3>
+        <div id="statTotalOrders" class="stat-number">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Food Listings</h3>
+        <div id="statFoodListings" class="stat-number">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Orders Today</h3>
+        <div id="statTodayOrders" class="stat-number">0</div>
+      </div>
+    </div>
+
+   
+
+    <div class="admin-tabs">
+      <button class="tab-btn active" onclick="showAdminTab('orders')">Orders</button>
+      <button class="tab-btn" onclick="showAdminTab('hotels')">Hotels</button>
+      <button class="tab-btn" onclick="showAdminTab('users')">Users</button>
+    </div>
+
+    <div class="admin-controls">
+      <input type="date" id="orderDateFilter" onchange="loadAdminOrders()" class="date-filter">
+      <button onclick="refreshCurrentTab()" class="refresh-btn">🔄 Refresh Data</button>
+      <button onclick="clearCompletedOrders()" class="delete-btn">🧹 Clear Completed</button>
+      <button onclick="exportOrders()" class="export-btn">📊 Export Data</button>
+    </div>
+
+    <div id="adminOrdersSection">
+      <h3>All Orders Management</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Order Date/Time</th>
+              <th>Hotel</th>
+              <th>Food Item</th>
+              <th>Quantity</th>
+              <th>Status</th>
+              <th>Update Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminOrders"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="adminHotelsSection" style="display:none">
+      <h3>Hotel Management</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Hotel Name</th>
+              <th>Owner</th>
+              <th>Email</th>
+              <th>Orders</th>
+              <th>Rating</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminHotels"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="adminUsersSection" style="display:none">
+      <h3>User Management</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Total Orders</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminUsers"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+  <!-- USER DASHBOARD -->
+
+  <div id="userDashScreen" style="display:none">
+
+    <div id="cartBar" class="cart-bar" style="display:none">
+      <div class="cart-header" onclick="toggleCart()">
+        <span>🛒 Cart (<span id="cartCount">0</span>)</span>
+        <span id="cartToggleIcon">▼</span>
+      </div>
+      <div id="cartContent" class="cart-content">
+        <div id="cartItems"></div>
+        <div class="cart-footer">
+          <strong>Total: ₹<span id="cartTotal">0</span></strong>
+          <button onclick="showPaymentModal()" class="checkout-btn">Pay &amp; Place Order</button>
+        </div>
+      </div>
+    </div>
+
+    <h2>Available Food</h2>
+
+    <div id="foodGrid" class="food-grid"></div>
+
+    <h2>Your Orders</h2>
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>Food</th>
+          <th>Hotel</th>
+          <th>Qty</th>
+          <th>Status</th>
+        </tr>
+
+      </thead>
+
+      <tbody id="userOrders"></tbody>
+
+    </table>
+
+  </div>
+
+
+  <!-- HOTEL DASHBOARD -->
+
+  <div id="hotelDashScreen" style="display:none">
+
+    <h2>Add Food</h2>
+
+    <input id="fName" placeholder="Food Name">
+    <input id="fOriginal" placeholder="Original Price">
+    <input id="fDiscounted" placeholder="Discount Price">
+    <input id="fQty" placeholder="Quantity">
+
+    <button onclick="addFood()">Add Food</button>
+
+    <div id="hotelFoods"></div>
+
+    <h2>Orders</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Food</th>
+          <th>User</th>
+          <th>Qty</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody id="hotelOrders"></tbody>
+    </table>
+
+  </div>
+
+
+
+
+</body>
+<script src="replate1.js"></script>
+
+</html>

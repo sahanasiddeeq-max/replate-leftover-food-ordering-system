@@ -1,0 +1,118 @@
+{
+  "status_counts": [
+    {
+      "status": "Ready",
+      "count": 13
+    },
+    {
+      "status": "Placed",
+      "count": 8
+    },
+    {
+      "status": "Picked Up",
+      "count": 6
+    }
+  ],
+  "recent_orders": [
+    {
+      "id": 43,
+      "status": "Placed",
+      "created_at": "2026-03-10T20:32:33.000Z"
+    },
+    {
+      "id": 16,
+      "status": "Ready",
+      "created_at": "2026-03-10T20:01:07.000Z"
+    },
+    {
+      "id": 17,
+      "status": "Placed",
+      "created_at": "2026-03-10T20:01:07.000Z"
+    },
+    {
+      "id": 18,
+      "status": "Picked Up",
+      "created_at": "2026-03-10T20:01:07.000Z"
+    },
+    {
+      "id": 19,
+      "status": "Picked Up",
+      "created_at": "2026-03-10T20:01:07.000Z"
+    },
+    {
+      "id": 20,
+      "status": "Picked Up",
+      "created_at": "2026-03-10T20:01:07.000Z"
+    },
+    {
+      "id": 21,
+      "status": "Ready",
+      "created_at": "2026-03-10T20:01:07.000Z"
+    },
+    {
+      "id": 22,
+      "status": "Picked Up",
+      "created_at": "2026-03-10T20:01:07.000Z"
+    },
+    {
+      "id": 23,
+      "status": "Ready",
+      "created_at": "2026-03-10T20:01:07.000Z"
+    },
+    {
+      "id": 24,
+      "status": "Ready",
+      "created_at": "2026-03-10T20:01:07.000Z"
+    },
+    {
+      "id": 25,
+      "status": "Placed",
+      "created_at": "2026-03-10T20:01:07.000Z"
+    },
+    {
+      "id": 26,
+      "status": "Ready",
+      "created_at": "2026-03-10T20:01:07.000Z"
+    },
+    {
+      "id": 27,
+      "status": "Ready",
+      "created_at": "2026-03-10T20:01:07.000Z"
+    },
+    {
+      "id": 28,
+      "status": "Ready",
+      "created_at": "2026-03-10T20:01:07.000Z"
+    },
+    {
+      "id": 29,
+      "status": "Ready",
+      "created_at": "2026-03-10T20:01:07.000Z"
+    },
+    {
+      "id": 30,
+      "status": "Placed",
+      "created_at": "2026-03-10T20:01:07.000Z"
+    },
+    {
+      "id": 31,
+      "status": "Ready",
+      "created_at": "2026-03-10T20:01:07.000Z"
+    },
+    {
+      "id": 32,
+      "status": "Placed",
+      "created_at": "2026-03-10T20:01:07.000Z"
+    },
+    {
+      "id": 33,
+      "status": "Ready",
+      "created_at": "2026-03-10T20:01:07.000Z"
+    },
+    {
+      "id": 34,
+      "status": "Ready",
+      "created_at": "2026-03-10T20:01:07.000Z"
+    }
+  ]
+}
